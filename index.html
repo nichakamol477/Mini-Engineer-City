@@ -55,7 +55,8 @@ button.zone.sel{box-shadow:0 0 0 4px #fff,0 0 20px 8px #5fe3ff}
 #scr{overflow:hidden;background-size:cover;background-position:center}
 .stage{width:min(100vw,177.68vh);width:min(100vw,177.68dvh)}
 .pg{width:min(100vw,56.25vh);width:min(100vw,56.25dvh);box-shadow:0 0 40px #000c}
-@media(orientation:landscape){.rot{display:none}.stage{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}}
+@media(orientation:landscape){.rot{display:none}.stage{--h:clamp(100dvh,52.08vw,107dvh);height:var(--h);width:min(100vw,calc(var(--h) * 1.92));aspect-ratio:auto}
+.who{top:calc((var(--h) - 100dvh) / 2 + 2%)}button.chg,button.chg:active{bottom:calc((var(--h) - 100dvh) / 2 + 2%)}}
 </style>
 </head>
 <body>
