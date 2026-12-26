@@ -715,21 +715,23 @@ Object.assign(WIMG,{c0:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 const fo=(x,y,w,h,t,s=19)=>`<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div style="height:100%;display:flex;align-items:center;justify-content:center;text-align:center;background:#123a6b;color:#fff;border-radius:10px;font:700 ${s}px/1.35 sans-serif">${t||''}</div></foreignObject>`;
 const hud=(x,y,w,x2,w2,h=38)=>bx(x,y,w,h,cash(),25)+bx(x2,y,w2,h,S.hp,25);
 function bridgeArt(){const P=i=>{const[x,y]=pos(i);return[202+(x-60)*583/240,440+(y-120)*2.3]},pg=(p,f,a='')=>`<polygon points="${p}" fill="${f}" ${a}/>`;
- let o='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#79c4f2"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#63c7ee"/><stop offset="1" stop-color="#1769b0"/></linearGradient></defs>'
-  +rect(56,240,875,190,'url(#sk)')+pg('56,430 170,330 290,430','#9fc3d8')+pg('250,430 430,300 620,430','#b5d3e4')+pg('600,430 790,320 931,430','#9fc3d8')+rect(56,425,875,190,'url(#wt)');
+ let o='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#79c4f2"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#63c7ee"/><stop offset="1" stop-color="#1769b0"/></linearGradient><clipPath id="fr"><polygon points="100,196 884,196 938,250 938,665 890,714 96,714 46,665 46,250"/></clipPath></defs><g clip-path="url(#fr)">'
+  +rect(46,190,892,240,'url(#sk)')+pg('56,430 170,330 290,430','#9fc3d8')+pg('250,430 430,300 620,430','#b5d3e4')+pg('600,430 790,320 931,430','#9fc3d8')+rect(46,425,892,295,'url(#wt)');
  for(let i=0;i<14;i++)o+=line([`${240+i*137%480},${480+i*41%125}l46,0`],'#ffffff77',4);
  for(const m of[x=>x,x=>987-x]){const q=a=>a.map(([x,y])=>m(x)+','+y).join(' ');
-  o+=pg(q([[56,440],[202,440],[196,500],[214,560],[198,615],[56,615]]),'#a9582c')+pg(q([[120,440],[165,440],[150,520],[172,615],[125,615]]),'#c8743c')+pg(q([[56,420],[150,410],[206,436],[204,450],[56,458]]),'#6fbf3a')+pg(q([[56,434],[204,436],[204,448],[56,452]]),'#d7b27a')}
- o+=txt(850,285,'🌞',60)+txt(300,285,'☁️',52)+txt(690,270,'☁️',40)+rect(200,432,587,18,'#59636f',4)+line(['205,441L782,441'],'#dfe6ee',2);
+  o+=pg(q([[56,440],[202,440],[196,500],[214,560],[198,640],[222,720],[40,720],[40,440]]),'#a9582c')+pg(q([[120,440],[165,440],[150,520],[172,620],[140,720],[95,720],[125,600]]),'#c8743c')+pg(q([[40,420],[150,410],[206,436],[204,450],[40,458]]),'#6fbf3a')+pg(q([[40,434],[204,436],[204,448],[40,452]]),'#d7b27a')}
+ o+=txt(850,285,'🌞',60)+txt(340,295,'☁️',52)+txt(690,270,'☁️',40)+rect(200,432,587,18,'#59636f',4)+line(['205,441L782,441'],'#dfe6ee',2);
  const hide=BR[G.br].hide;
  G.links.forEach(([a,b],k)=>{const s=`${P(a)}L${P(b)}`,f=G.U&&G.force?Math.min(1,(G.force[k+ROAD.length]||0)/40):0;o+=line([s],'#4a2a12',13)+line([s],f>.6?'#e5484d':f>.3?'#f2a31b':'#b9773c',9)+line([s],'#e6b77c',2)});
  N.forEach((_,i)=>{if(!hide.includes(i))o+=circ(...P(i),G.sel===i?15:11,G.sel===i?'#e5484d':i<9?'#1f6fd6':'#ffd23f','stroke="#12305c" stroke-width="3"')});
  if(G.x){const s=Math.max(0,Math.min(5,(G.x-60)/40|0)),a=P(DECK[s]),c=P(DECK[s+1]),t=Math.max(0,Math.min(1,(G.x-60)/40-s)),x=202+(G.x-60)*583/240,y=a[1]+(c[1]-a[1])*t-10;
   o+=rect(x-48,y-42,62,36,'#f2a31b',6)+rect(x+16,y-34,30,28,'#e5484d',6)+rect(x+24,y-30,16,12,'#cdefff')+circ(x-28,y,11,'#222')+circ(x+24,y,11,'#222')}
+  o+='</g>'+bx(292,192,404,48,'🌉 สร้างสะพานให้รถข้ามแม่น้ำ',26,'#163763')
+   +bx(318,643,196,52,'🚚 ทดสอบสะพาน',22,'#e8890c')+bx(565,645,110,48,'↺ ล้าง',22,'#e0a100');
  return o}
 function wideCiv(){const t=G.task||0;let o='',z='';
  if(t===0){const X=g=>202+(g-60)*583/240,Y=g=>440+(g-120)*2.3;
-  o=bridgeArt()+hud(332,83,236,636,124)+bx(414,589,155,40,`ไม้ ${G.links.length}/${G.max}`,23)+fo(1000,553,305,98,G.msg,18);
+  o=bridgeArt()+hud(332,83,236,636,124)+bx(80,262,160,40,`🪵 ไม้ ${G.links.length}/${G.max}`,23)+fo(1000,553,305,98,G.msg,18);
   N.forEach((_,i)=>{if(!BR[G.br].hide.includes(i))z+=A('tap',X(N[i][0])-22,Y(N[i][1])-22,44,44,'หมุด '+i,i)});
   z+=A('test',318,641,196,54,'ทดสอบสะพาน')+A('clear',565,643,110,52,'ล้าง')+A('home',1073,665,160,54,'กลับเมือง')}
  if(t===1){const P=[[335,405],[205,487],[357,572]];o=hud(92,57,240,1104,56);
